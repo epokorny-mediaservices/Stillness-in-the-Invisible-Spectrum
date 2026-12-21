@@ -264,23 +264,6 @@
       background: rgba(255, 255, 255, 0.38);
     }
 
-    /* Static Bottle Presentation Lightbox (Full-screen opaque overlay covering main header/footer) */
-    .bottle-lightbox {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      z-index: 9999;
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
-      background:
-        radial-gradient(circle at 50% 42%, #2B241E 0%, #181411 65%, #0F0D0B 100%);
-    }
-
-    .bottle-lightbox.active {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
     /* Landing Lightbox Overlay (Blurred site behind, button above image, smooth fade out on click) */
     .landing-lightbox {
       position: fixed;
@@ -602,20 +585,20 @@
             Tonal Architecture
           </h3>
           <p>
-            Rooted in the topographic tradition, the frame relies on stark compression and deep shadows against bright highlights. Light enters the left bay as sharp geometry through broken slats.
+            The frame relies on compression and deep shadows against bright highlights. Light enters the left bay, revealing sharp geometry through broken slats.
           </p>
           <p>
-            Low desert scrub glows against dark timber beneath a stark sky. The off-center gable pulls the eye toward the open doorway.
+            Low desert scrub glows against dark timber while the off-center gable pulls the eye toward the open doorway.
           </p>
 
           <h3 class="text-xs uppercase tracking-[0.2em] text-[#D8C5AD] font-medium pt-3">
             Process
           </h3>
           <p>
-            Shot on <strong class="font-medium text-white">Kodak High Speed Infrared (HIE)</strong>, sensitive beyond visible red. Chlorophyll reflects the spectrum, rendering dormant scrub nearly white - the <em class="text-white/95">Wood Effect</em>.
+            Shot on <strong class="font-medium text-white">Kodak High Speed Infrared (HIE)</strong>, sensitive beyond visible red. Chlorophyll reflects the spectrum, rendering dormant scrub nearly white - This is known as the <em class="text-white/95">Wood Effect</em>.
           </p>
           <p>
-            A <strong class="font-medium text-white">#25 Deep Red filter</strong> darkened the sky and carved cloud separation. Without an anti-halation layer, light bounced off the pressure plate back through the emulsion, leaving coarse silver grain and a soft glow along the roofline.
+            A <strong class="font-medium text-white">#25 Deep Red filter</strong> darkenes the sky and defines the clouds like a plowed field. Infrared exposure is unique as light bounces off the pressure plate back through the emulsion, leaving a coarse silver grain and soft edges.
           </p>
 
           <h3 class="text-xs uppercase tracking-[0.2em] text-[#D8C5AD] font-medium pt-3">
@@ -645,62 +628,7 @@
             <span class="font-medium text-white mt-0.5 block">Silver Gelatin</span>
           </div>
         </div>
-
-        <!-- Centered Bottle Action Button at Bottom of Story -->
-        <div class="pt-4 pb-2 flex items-center justify-center">
-          <button
-            id="openBottleBtn"
-            type="button"
-            class="px-5 py-2.5 text-xs uppercase tracking-[0.18em] bg-[#F5F2EB] text-[#1A1918] hover:bg-[#D8C5AD] transition-colors duration-300 inline-flex items-center gap-2 cursor-pointer shadow-sm"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v3.5L7.5 9.5V20a1 1 0 001 1h7a1 1 0 001-1V9.5L14 6.5V3" />
-            </svg>
-            <span>Experience It on a Bottle</span>
-          </button>
-        </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Static Bottle Presentation Lightbox (Root-level fixed overlay above main header & footer) -->
-  <div
-    id="bottleStudio"
-    aria-hidden="true"
-    style="z-index: 9999;"
-    class="bottle-lightbox fixed inset-0 flex flex-col justify-between text-[#F5F2EB] overflow-hidden"
-  >
-    <!-- Top Bar (Title only, no Vintner's Reserve text or horizontal line) -->
-    <div class="relative z-20 w-full px-5 sm:px-10 py-4 flex items-center justify-between gap-4 shrink-0">
-      <div class="min-w-0">
-        <span class="font-serif-editorial text-lg sm:text-2xl text-[#F5F2EB] block truncate">
-          Stillness in the Invisible Spectrum - Eric Pokorny 1991
-        </span>
-      </div>
-
-      <button
-        id="closeBottleBtn"
-        type="button"
-        class="relative z-30 px-4 py-2 text-[11px] uppercase tracking-[0.18em] border border-white/25 text-[#F5F2EB] hover:bg-white hover:text-[#1A1918] transition-colors inline-flex items-center gap-2 shrink-0 cursor-pointer"
-      >
-        <span>Back to Gallery</span>
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Centered Static Bottle Mockup -->
-    <div
-      id="bottleBackdrop"
-      class="flex-1 min-h-0 flex items-center justify-center px-6 py-6"
-    >
-      <img
-        src="bottle_frame_0.jpeg"
-        alt="Wine bottle featuring the 1991 infrared shack photograph label"
-        style="max-height: calc(100dvh - 115px);"
-        class="w-auto max-w-[90vw] object-contain rounded-lg shadow-[0_32px_80px_rgba(0,0,0,0.8)] select-none"
-      />
     </div>
   </div>
 
@@ -716,11 +644,6 @@
       const closeStoryBtn = document.getElementById('closeStoryBtn');
       const storyOverlay = document.getElementById('storyOverlay');
       const storyCard = document.getElementById('storyCard');
-
-      const openBottleBtn = document.getElementById('openBottleBtn');
-      const closeBottleBtn = document.getElementById('closeBottleBtn');
-      const bottleStudio = document.getElementById('bottleStudio');
-      const bottleBackdrop = document.getElementById('bottleBackdrop');
 
       // Landing Lightbox Controls + One-Time Entrance Cue
       function dismissLanding() {
@@ -784,41 +707,10 @@
         });
       }
 
-      // Static Bottle Lightbox Controls
-      function openBottleStudio() {
-        closeStory();
-        bottleStudio.classList.add('active');
-        bottleStudio.setAttribute('aria-hidden', 'false');
-      }
-
-      function closeBottleStudio(e) {
-        if (e) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-        bottleStudio.classList.remove('active');
-        bottleStudio.setAttribute('aria-hidden', 'true');
-      }
-
-      if (openBottleBtn) openBottleBtn.addEventListener('click', openBottleStudio);
-      if (closeBottleBtn) {
-        closeBottleBtn.addEventListener('click', closeBottleStudio);
-        closeBottleBtn.addEventListener('touchend', closeBottleStudio);
-      }
-      if (bottleBackdrop) {
-        bottleBackdrop.addEventListener('click', (e) => {
-          if (e.target === bottleBackdrop) {
-            closeBottleStudio();
-          }
-        });
-      }
-
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (landingLightbox && !landingLightbox.classList.contains('dismissed')) {
             dismissLanding();
-          } else if (bottleStudio && bottleStudio.classList.contains('active')) {
-            closeBottleStudio();
           } else if (storyOverlay && storyOverlay.classList.contains('active')) {
             closeStory();
           }
