@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stillness in the Invisible Spectrum (1991) — Fine Art Exhibition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gallery: #F5F2EB;
+      --ink-primary: #1A1918;
+      --ink-secondary: #5C5852;
+      --border-hairline: #DCD7CD;
+      --accent-sepia: #8C7A6B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-gallery);
+      color: var(--ink-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.85s cubic-bezier(0.22, 1, 0.36, 1), color 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Gallery Light & Darkroom Dark Mode Background Layer */
+    .gallery-room {
+      position: relative;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255, 252, 245, 0.92) 0%, rgba(245, 242, 235, 0.96) 55%, rgba(232, 227, 217, 1) 100%);
+    }
+
+    .darkroom-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 36%, rgba(44, 38, 33, 0.95) 0%, rgba(16, 14, 13, 0.98) 58%, rgba(8, 7, 7, 1) 100%);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.dark-reading-mode {
+      background-color: #0B0A09;
+      color: #F5F2EB;
+    }
+
+    body.dark-reading-mode .darkroom-ambient {
+      opacity: 1;
+    }
+
+    body.dark-reading-mode .chrome-header,
+    body.dark-reading-mode .chrome-footer {
+      color: rgba(235, 229, 219, 0.65);
+    }
+
+    body.dark-reading-mode .chrome-muted {
+      color: rgba(235, 229, 219, 0.62);
+    }
+
+    body.dark-reading-mode .chrome-title {
+      color: #F5F2EB;
+    }
+
+    /* Hero artwork frame with full black darkroom border */
+    .artwork-frame {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+    }
+
+    .artwork-frame.story-open {
+      transform: scale(1.03);
+      filter: blur(14px) brightness(0.55) contrast(1.08);
+    }
+
+    .darkroom-rabbet {
+      background-color: #141312;
+      padding: clamp(8px, 1.3vw, 15px);
+      box-shadow:
+        0 24px 55px -16px rgba(26, 25, 24, 0.34),
+        0 8px 20px -6px rgba(26, 25, 24, 0.2),
+        inset 0 0 8px rgba(0, 0, 0, 0.75);
+      transition: box-shadow 0.85s ease;
+    }
+
+    body.dark-reading-mode .darkroom-rabbet {
+      box-shadow:
+        0 34px 90px -12px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    /* Subtle entrance pulse on "Tap Print to Read Story" after landing lightbox fades */
+    @keyframes storyCuePulse {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        color: #1A1918;
+      }
+      30% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.045);
+        color: #8C7A6B;
+        text-shadow: 0 2px 12px rgba(140, 122, 107, 0.35);
+      }
+      60% {
+        opacity: 0.78;
+        transform: translateY(0) scale(1);
+        color: #1A1918;
+      }
+      82% {
+        opacity: 1;
+        transform: translateY(-1.5px) scale(1.03);
+        color: #8C7A6B;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        color: #1A1918;
+        text-shadow: none;
+      }
+    }
+
+    @keyframes storyPlusSpin {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      35% {
+        transform: rotate(90deg) scale(1.18);
+      }
+      70% {
+        transform: rotate(90deg) scale(1);
+      }
+      100% {
+        transform: rotate(0deg) scale(1);
+      }
+    }
+
+    .story-cue-pulse {
+      animation: storyCuePulse 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .story-cue-pulse svg {
+      animation: storyPlusSpin 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Liquid Glass Backdrop & Panel */
+    .story-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      background: radial-gradient(circle at 50% 45%, rgba(18, 16, 15, 0.32) 0%, rgba(8, 7, 7, 0.68) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .story-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .liquid-glass-card {
+      position: relative;
+      transform: translateY(32px) scale(0.975);
+      opacity: 0;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      border-radius: 26px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.055) 48%,
+        rgba(255, 255, 255, 0.095) 100%
+      );
+      backdrop-filter: blur(34px) saturate(165%) contrast(106%);
+      -webkit-backdrop-filter: blur(34px) saturate(165%) contrast(106%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 38px 95px -16px rgba(0, 0, 0, 0.78),
+        0 12px 32px -8px rgba(0, 0, 0, 0.5),
+        inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 0 28px rgba(255, 255, 255, 0.05);
+    }
+
+    /* Specular liquid refraction sheen along top & left rim */
+    .liquid-glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.04) 28%,
+        transparent 60%,
+        rgba(216, 198, 176, 0.12) 100%
+      );
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      -webkit-mask-composite: xor;
+      padding: 1px;
+    }
+
+    .story-backdrop.active .liquid-glass-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .liquid-glass-header {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+      );
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .liquid-close-btn {
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      color: rgba(245, 242, 235, 0.85);
+      transition: background-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+    }
+
+    .liquid-close-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      transform: scale(1.05);
+    }
+
+    /* Editorial scrollbar tuned for dark Liquid Glass */
+    .story-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .story-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .story-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+    }
+    .story-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.38);
+    }
+
+    /* Static Bottle Presentation Lightbox (Full-screen opaque overlay covering main header/footer) */
+    .bottle-lightbox {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 9999;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
+      background:
+        radial-gradient(circle at 50% 42%, #2B241E 0%, #181411 65%, #0F0D0B 100%);
+    }
+
+    .bottle-lightbox.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Landing Lightbox Overlay (Blurred site behind, button above image, smooth fade out on click) */
+    .landing-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 48%, rgba(245, 242, 235, 0.26) 0%, rgba(24, 22, 20, 0.36) 100%);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+        backdrop-filter 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-backdrop-filter 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 1.15s ease;
+    }
+
+    .landing-lightbox.dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+    }
+
+    .landing-consideration-btn {
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: #1A1918;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(245, 242, 235, 0.42) 100%
+      );
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 14px 32px -10px rgba(18, 16, 14, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .landing-consideration-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.8) 0%,
+        rgba(245, 242, 235, 0.62) 100%
+      );
+      box-shadow:
+        0 18px 38px -10px rgba(18, 16, 14, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .landing-glass-frame {
+      position: relative;
+      padding: clamp(10px, 1.4vw, 16px);
+      border-radius: 22px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0.22) 100%
+      );
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow:
+        0 34px 85px -16px rgba(18, 16, 14, 0.45),
+        0 10px 28px -8px rgba(18, 16, 14, 0.25),
+        inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.65),
+        inset 0 -1px 1px 0 rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transform: scale(1);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+    }
+
+    .landing-glass-frame:hover {
+      transform: scale(1.012);
+      box-shadow:
+        0 40px 95px -14px rgba(18, 16, 14, 0.52),
+        0 12px 32px -8px rgba(18, 16, 14, 0.28),
+        inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .landing-lightbox.dismissed .landing-glass-frame {
+      transform: scale(0.965);
+    }
+
+    .landing-image {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(82vw, 560px);
+      max-height: min(60dvh, 440px);
+      border-radius: 13px;
+      object-fit: contain;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="gallery-room flex flex-col justify-between selection:bg-[#C9B79C]/30">
+
+  <!-- Landing Lightbox Overlay -->
+  <div
+    id="landingLightbox"
+    class="landing-lightbox"
+    aria-label="Enter exhibition"
+  >
+    <button
+      id="landingConsiderBtn"
+      type="button"
+      class="landing-consideration-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+    >
+      For your consideration
+    </button>
+
+    <div
+      id="landingImageTrigger"
+      role="button"
+      tabindex="0"
+      aria-label="Click image to enter exhibition"
+      class="landing-glass-frame focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+    >
+      <img
+        src="1991_Infrared_Original_closet_wall.jpg"
+        alt=""
+        class="landing-image"
+      />
+    </div>
+  </div>
+
+  <!-- Smooth Darkroom Ambient Layer -->
+  <div class="darkroom-ambient" aria-hidden="true"></div>
+
+  <!-- Minimalist Exhibition Header (No horizontal line) -->
+  <header class="chrome-header relative z-20 w-full px-5 sm:px-12 pt-4 pb-3 flex items-center justify-between gap-4 shrink-0 transition-colors duration-700">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="inline-block w-2 h-2 rounded-full bg-[#8C7A6B] shrink-0"></span>
+      <span class="chrome-muted text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[#5C5852] font-medium truncate transition-colors duration-700">
+        Archival Silver Gelatin Print &middot; 1991 - Eric Pokorny
+      </span>
+    </div>
+    <div class="chrome-muted text-[11px] uppercase tracking-[0.2em] text-[#5C5852] hidden md:block shrink-0 transition-colors duration-700">
+      Kodak High Speed Infrared (HIE) &middot; 35mm
+    </div>
+  </header>
+
+  <!-- Main Gallery Stage (Locked to viewport height, zero page scroll) -->
+  <main class="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center px-5 sm:px-10 py-3 sm:py-5 overflow-hidden">
+
+    <!-- Hero Artwork Container (Only the image itself is clickable) -->
+    <div class="w-full max-w-4xl flex flex-col items-center justify-center min-h-0">
+      <figure
+        id="artworkFrame"
+        class="artwork-frame max-w-[760px] w-full flex flex-col items-center"
+      >
+        <div
+          id="artworkTrigger"
+          role="button"
+          tabindex="0"
+          aria-label="Inspect photograph story and technical notes"
+          class="darkroom-rabbet group relative overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7A6B]"
+        >
+          <img
+            id="artworkImage"
+            src="1991_Infrared_Darkroom_Print.jpg"
+            alt="Weathered wooden desert shack photographed on 1991 Kodak High Speed Infrared black and white film"
+            style="max-height: clamp(210px, calc(100dvh - 265px), 540px);"
+            class="w-auto max-w-full h-auto object-contain block mx-auto transition-transform duration-700 ease-out group-hover:scale-[1.008]"
+          />
+        </div>
+
+        <!-- Non-clickable museum plaque caption below image -->
+        <figcaption class="chrome-muted w-full mt-2.5 sm:mt-3.5 flex items-center justify-between gap-3 text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.16em] uppercase text-[#5C5852] select-none transition-colors duration-700">
+          <span class="truncate">Plate I - Desert Vernacular</span>
+          <span
+            id="storyCueLabel"
+            class="chrome-title inline-flex items-center gap-1.5 text-[#1A1918] font-medium shrink-0 transition-colors duration-700"
+          >
+            <span>Tap Print to Read Story</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </span>
+        </figcaption>
+      </figure>
+
+      <!-- Exhibition Title -->
+      <div class="mt-4 sm:mt-6 text-center max-w-xl mx-auto shrink-0">
+        <h1 class="chrome-title font-serif-editorial text-2xl sm:text-4xl font-normal tracking-tight text-[#1A1918] transition-colors duration-700">
+          Stillness in the Invisible Spectrum
+        </h1>
+        <p class="chrome-muted mt-1 text-xs sm:text-sm text-[#5C5852] tracking-wide transition-colors duration-700">
+          35mm Infrared Negative &middot; Hand-Printed Silver Gelatin Edition, 1991
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Subtle Museum Footer (No horizontal line) -->
+  <footer class="chrome-footer relative z-20 w-full px-5 sm:px-12 py-3 flex items-center justify-between gap-3 text-[10px] sm:text-[11px] text-[#5C5852] tracking-wider shrink-0 transition-colors duration-700">
+    <span class="truncate">Archive Catalogue No. 1991-HIE-01</span>
+    <span class="hidden sm:inline shrink-0">Click photograph to inspect monograph &amp; darkroom notes</span>
+  </footer>
+
+  <!-- Dark Mode Liquid Glass Story & Monograph Reader -->
+  <div
+    id="storyOverlay"
+    aria-hidden="true"
+    style="z-index: 9000;"
+    class="story-backdrop fixed inset-0 flex items-center justify-center p-4 sm:p-8"
+  >
+    <div
+      id="storyCard"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="storyHeading"
+      class="liquid-glass-card relative w-full max-w-2xl max-h-[84dvh] flex flex-col overflow-hidden text-[#F7F4EE]"
+    >
+      <!-- Sticky Liquid Glass Header -->
+      <div class="liquid-glass-header px-6 sm:px-10 pt-6 pb-4 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-[#D8C5AD] font-medium">
+            Monograph &amp; Darkroom Notes
+          </p>
+          <h2 id="storyHeading" class="font-serif-editorial text-2xl sm:text-3xl text-white mt-0.5 drop-shadow-sm">
+            Stillness in the Invisible Spectrum
+          </h2>
+          <p class="text-xs uppercase tracking-[0.2em] text-[#EAE3D7]/80 mt-1">
+            Eric Pokorny
+          </p>
+        </div>
+        <button
+          id="closeStoryBtn"
+          type="button"
+          aria-label="Close story"
+          class="liquid-close-btn w-9 h-9 flex items-center justify-center cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Liquid Glass Reading Body -->
+      <div class="story-scroll overflow-y-auto px-6 sm:px-10 py-6 sm:py-8 space-y-6 leading-relaxed">
+        <p class="font-serif-editorial text-xl sm:text-2xl italic text-[#EAE3D7] leading-snug">
+          &ldquo;1991. 35mm infrared.&rdquo;
+        </p>
+
+        <div class="space-y-4 text-[15px] text-[#EDE8DF]/90 font-light">
+          <h3 class="text-xs uppercase tracking-[0.2em] text-[#D8C5AD] font-medium pt-2">
+            Tonal Architecture
+          </h3>
+          <p>
+            Rooted in the topographic tradition, the frame relies on stark compression and deep shadows against bright highlights. Light enters the left bay as sharp geometry through broken slats.
+          </p>
+          <p>
+            Low desert scrub glows against dark timber beneath a stark sky. The off-center gable pulls the eye toward the open doorway.
+          </p>
+
+          <h3 class="text-xs uppercase tracking-[0.2em] text-[#D8C5AD] font-medium pt-3">
+            Process
+          </h3>
+          <p>
+            Shot on <strong class="font-medium text-white">Kodak High Speed Infrared (HIE)</strong>, sensitive beyond visible red. Chlorophyll reflects the spectrum, rendering dormant scrub nearly white - the <em class="text-white/95">Wood Effect</em>.
+          </p>
+          <p>
+            A <strong class="font-medium text-white">#25 Deep Red filter</strong> darkened the sky and carved cloud separation. Without an anti-halation layer, light bounced off the pressure plate back through the emulsion, leaving coarse silver grain and a soft glow along the roofline.
+          </p>
+
+          <h3 class="text-xs uppercase tracking-[0.2em] text-[#D8C5AD] font-medium pt-3">
+            Darkroom
+          </h3>
+          <p>
+            Hand-printed on silver gelatin paper. Localized burning along the right horizon separates weathered plank from sky.
+          </p>
+        </div>
+
+        <!-- Technical Colophon Grid -->
+        <div class="pt-5 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.18em] text-[#D8C5AD]/80">Year</span>
+            <span class="font-medium text-white mt-0.5 block">1991</span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.18em] text-[#D8C5AD]/80">Emulsion</span>
+            <span class="font-medium text-white mt-0.5 block">Kodak HIE 35mm</span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.18em] text-[#D8C5AD]/80">Filtration</span>
+            <span class="font-medium text-white mt-0.5 block">#25 Deep Red</span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.18em] text-[#D8C5AD]/80">Medium</span>
+            <span class="font-medium text-white mt-0.5 block">Silver Gelatin</span>
+          </div>
+        </div>
+
+        <!-- Centered Bottle Action Button at Bottom of Story -->
+        <div class="pt-4 pb-2 flex items-center justify-center">
+          <button
+            id="openBottleBtn"
+            type="button"
+            class="px-5 py-2.5 text-xs uppercase tracking-[0.18em] bg-[#F5F2EB] text-[#1A1918] hover:bg-[#D8C5AD] transition-colors duration-300 inline-flex items-center gap-2 cursor-pointer shadow-sm"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v3.5L7.5 9.5V20a1 1 0 001 1h7a1 1 0 001-1V9.5L14 6.5V3" />
+            </svg>
+            <span>Experience It on a Bottle</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Static Bottle Presentation Lightbox (Root-level fixed overlay above main header & footer) -->
+  <div
+    id="bottleStudio"
+    aria-hidden="true"
+    style="z-index: 9999;"
+    class="bottle-lightbox fixed inset-0 flex flex-col justify-between text-[#F5F2EB] overflow-hidden"
+  >
+    <!-- Top Bar (Title only, no Vintner's Reserve text or horizontal line) -->
+    <div class="relative z-20 w-full px-5 sm:px-10 py-4 flex items-center justify-between gap-4 shrink-0">
+      <div class="min-w-0">
+        <span class="font-serif-editorial text-lg sm:text-2xl text-[#F5F2EB] block truncate">
+          Stillness in the Invisible Spectrum - Eric Pokorny 1991
+        </span>
+      </div>
+
+      <button
+        id="closeBottleBtn"
+        type="button"
+        class="relative z-30 px-4 py-2 text-[11px] uppercase tracking-[0.18em] border border-white/25 text-[#F5F2EB] hover:bg-white hover:text-[#1A1918] transition-colors inline-flex items-center gap-2 shrink-0 cursor-pointer"
+      >
+        <span>Back to Gallery</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Centered Static Bottle Mockup -->
+    <div
+      id="bottleBackdrop"
+      class="flex-1 min-h-0 flex items-center justify-center px-6 py-6"
+    >
+      <img
+        src="bottle_frame_0.jpeg"
+        alt="Wine bottle featuring the 1991 infrared shack photograph label"
+        style="max-height: calc(100dvh - 115px);"
+        class="w-auto max-w-[90vw] object-contain rounded-lg shadow-[0_32px_80px_rgba(0,0,0,0.8)] select-none"
+      />
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const landingLightbox = document.getElementById('landingLightbox');
+      const landingImageTrigger = document.getElementById('landingImageTrigger');
+      const landingConsiderBtn = document.getElementById('landingConsiderBtn');
+      const storyCueLabel = document.getElementById('storyCueLabel');
+
+      const artworkFrame = document.getElementById('artworkFrame');
+      const artworkTrigger = document.getElementById('artworkTrigger');
+      const closeStoryBtn = document.getElementById('closeStoryBtn');
+      const storyOverlay = document.getElementById('storyOverlay');
+      const storyCard = document.getElementById('storyCard');
+
+      const openBottleBtn = document.getElementById('openBottleBtn');
+      const closeBottleBtn = document.getElementById('closeBottleBtn');
+      const bottleStudio = document.getElementById('bottleStudio');
+      const bottleBackdrop = document.getElementById('bottleBackdrop');
+
+      // Landing Lightbox Controls + One-Time Entrance Cue
+      function dismissLanding() {
+        if (landingLightbox && !landingLightbox.classList.contains('dismissed')) {
+          landingLightbox.classList.add('dismissed');
+          landingLightbox.setAttribute('aria-hidden', 'true');
+
+          if (storyCueLabel) {
+            setTimeout(() => {
+              storyCueLabel.classList.add('story-cue-pulse');
+            }, 650);
+          }
+        }
+      }
+
+      if (landingConsiderBtn) {
+        landingConsiderBtn.addEventListener('click', dismissLanding);
+      }
+
+      if (landingImageTrigger) {
+        landingImageTrigger.addEventListener('click', dismissLanding);
+        landingImageTrigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            dismissLanding();
+          }
+        });
+      }
+
+      // Story Dark Mode + Liquid Glass Controls
+      function openStory() {
+        document.body.classList.add('dark-reading-mode');
+        artworkFrame.classList.add('story-open');
+        storyOverlay.classList.add('active');
+        storyOverlay.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeStory() {
+        document.body.classList.remove('dark-reading-mode');
+        artworkFrame.classList.remove('story-open');
+        storyOverlay.classList.remove('active');
+        storyOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      if (artworkTrigger) {
+        artworkTrigger.addEventListener('click', openStory);
+        artworkTrigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openStory();
+          }
+        });
+      }
+      if (closeStoryBtn) closeStoryBtn.addEventListener('click', closeStory);
+
+      if (storyOverlay) {
+        storyOverlay.addEventListener('click', (e) => {
+          if (!storyCard.contains(e.target)) {
+            closeStory();
+          }
+        });
+      }
+
+      // Static Bottle Lightbox Controls
+      function openBottleStudio() {
+        closeStory();
+        bottleStudio.classList.add('active');
+        bottleStudio.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeBottleStudio(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        bottleStudio.classList.remove('active');
+        bottleStudio.setAttribute('aria-hidden', 'true');
+      }
+
+      if (openBottleBtn) openBottleBtn.addEventListener('click', openBottleStudio);
+      if (closeBottleBtn) {
+        closeBottleBtn.addEventListener('click', closeBottleStudio);
+        closeBottleBtn.addEventListener('touchend', closeBottleStudio);
+      }
+      if (bottleBackdrop) {
+        bottleBackdrop.addEventListener('click', (e) => {
+          if (e.target === bottleBackdrop) {
+            closeBottleStudio();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (landingLightbox && !landingLightbox.classList.contains('dismissed')) {
+            dismissLanding();
+          } else if (bottleStudio && bottleStudio.classList.contains('active')) {
+            closeBottleStudio();
+          } else if (storyOverlay && storyOverlay.classList.contains('active')) {
+            closeStory();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
