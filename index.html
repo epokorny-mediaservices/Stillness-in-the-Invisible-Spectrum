@@ -312,7 +312,26 @@
       -webkit-backdrop-filter: blur(0px);
     }
 
+    @keyframes pillSheen {
+      0%, 55% {
+        transform: translateX(-140%) skewX(-22deg);
+        opacity: 0;
+      }
+      65% {
+        opacity: 0.75;
+      }
+      85%, 100% {
+        transform: translateX(260%) skewX(-22deg);
+        opacity: 0;
+      }
+    }
+
     .landing-consideration-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       padding: 10px 24px;
       border-radius: 999px;
       font-size: 11px;
@@ -335,6 +354,29 @@
       transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
     }
 
+    .landing-consideration-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.65) 50%,
+        transparent 100%
+      );
+      animation: pillSheen 4.8s ease-in-out infinite;
+    }
+
+    .landing-consideration-btn .btn-arrow {
+      display: inline-flex;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0.72;
+    }
+
     .landing-consideration-btn:hover {
       transform: translateY(-1px);
       background: linear-gradient(
@@ -345,6 +387,11 @@
       box-shadow:
         0 18px 38px -10px rgba(18, 16, 14, 0.35),
         inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .landing-consideration-btn:hover .btn-arrow {
+      transform: translateX(3px);
+      opacity: 1;
     }
 
     .landing-glass-frame {
@@ -407,7 +454,12 @@
       type="button"
       class="landing-consideration-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
     >
-      For your consideration
+      <span>For your consideration</span>
+      <span class="btn-arrow" aria-hidden="true">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </span>
     </button>
 
     <div
@@ -550,7 +602,7 @@
             Tonal Architecture
           </h3>
           <p>
-            Rooted in the topographic tradition, the frame relies on stark compression and deep shadows against bright highlights. Light enters the left bay as sharp geometry through broken slats.
+            Rooted in the topographic tradition, the frame relies on stark compression&mdash;deep shadow against bright highlight. Light enters the left bay as sharp geometry through broken slats.
           </p>
           <p>
             Low desert scrub glows against dark timber beneath a stark sky. The off-center gable pulls the eye toward the open doorway.
@@ -560,7 +612,7 @@
             Process
           </h3>
           <p>
-            Shot on <strong class="font-medium text-white">Kodak High Speed Infrared (HIE)</strong>, sensitive beyond visible red. Chlorophyll reflects the spectrum, rendering dormant scrub nearly white - the <em class="text-white/95">Wood Effect</em>.
+            Shot on <strong class="font-medium text-white">Kodak High Speed Infrared (HIE)</strong>, sensitive beyond visible red. Chlorophyll reflects the spectrum, rendering dormant scrub nearly white&mdash;the <em class="text-white/95">Wood Effect</em>.
           </p>
           <p>
             A <strong class="font-medium text-white">#25 Deep Red filter</strong> darkened the sky and carved cloud separation. Without an anti-halation layer, light bounced off the pressure plate back through the emulsion, leaving coarse silver grain and a soft glow along the roofline.
